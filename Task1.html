@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Дом на CSS</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: skyblue;
+    }
+
+    .house {
+      position: relative;
+      width: 300px;
+      height: 400px;
+    }
+
+    /* Крыша — треугольник через border */
+    .roof {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-bottom: 150px solid #8b3a1f;
+    }
+
+    /* Основание дома */
+    .base {
+      position: absolute;
+      top: 150px;
+      left: 25px;
+      width: 250px;
+      height: 250px;
+      background: #f2c48d;
+      border: 2px solid #c99a63;
+      box-sizing: border-box;
+    }
+
+    /* Круглое окно — поднято выше */
+    .window {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #aee3f5;
+      border: 6px solid #6b4226;
+      box-sizing: border-box;
+    }
+
+    /* Перекрестие в окне */
+    .window::before,
+    .window::after {
+      content: "";
+      position: absolute;
+      background: #6b4226;
+    }
+    .window::before {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      transform: translateY(-50%);
+    }
+    .window::after {
+      left: 50%;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      transform: translateX(-50%);
+    }
+
+    /* Дымоход */
+    .chimney {
+      position: absolute;
+      top: 30px;
+      right: 60px;
+      width: 35px;
+      height: 80px;
+      background: #7a4a2b;
+      border: 2px solid #5c3620;
+      box-sizing: border-box;
+    }
+
+    /* Дверь (доп. элемент) */
+    .door {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 110px;
+      background: #6b4226;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+    }
+
+    .door::after {
+      content: "";
+      position: absolute;
+      top: 55px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: gold;
+    }
+  </style>
+</head>
+<body>
+  <div class="house">
+    <div class="chimney"></div>
+    <div class="roof"></div>
+    <div class="base">
+      <div class="window"></div>
+      <div class="door"></div>
+    </div>
+  </div>
+</body>
+</html>
